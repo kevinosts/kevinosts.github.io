@@ -299,7 +299,7 @@ footer .notice {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 8px 26px 26px;
+  padding: 18px 26px 26px;
   margin-top: 24px;
 }
 .doc h1 {
@@ -342,4 +342,38 @@ footer .notice {
   section {
     padding: 48px 0;
   }
+}
+
+/* ---------- Language selector (top bar) ---------- */
+.topbar .wrap {
+  gap: 18px;
+}
+.topnav {
+  margin-left: auto;
+}
+.lang select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--card)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a8adb4' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 34px 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lang select:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
