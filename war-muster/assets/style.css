@@ -1,0 +1,345 @@
+/* War Muster site — same palette as the app's dark theme (src/constants/theme.ts). */
+:root {
+  --bg: #0e0f11;
+  --bg-top: #1c1f24;
+  --card: #1b1d21;
+  --line: #3a3f45;
+  --text: #f1f1f1;
+  --muted: #a8adb4;
+  --silver: #7d848c;
+  --silver-light: #c9cdd2;
+  --radius: 16px;
+  --max: 1080px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.6 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(14, 15, 17, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(58, 63, 69, 0.6);
+}
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.topnav {
+  display: flex;
+  gap: 18px;
+  font-size: 15px;
+}
+.topnav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.topnav a:hover,
+.topnav a[aria-current='true'] {
+  color: var(--text);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(180deg, var(--bg-top), var(--bg));
+  padding: 72px 0 56px;
+  text-align: center;
+}
+.hero .logo {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 22px;
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, #e4e7eb, #8e9299);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero .tagline {
+  margin: 16px auto 0;
+  max-width: 640px;
+  font-size: clamp(18px, 2.4vw, 22px);
+  color: var(--silver-light);
+}
+.hero .points {
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  border: 1.5px solid var(--silver);
+}
+.button.primary {
+  background: var(--silver);
+  color: #fff;
+}
+.button.ghost {
+  color: var(--text);
+}
+.button.coffee {
+  background: #ffdd00;
+  border-color: #ffdd00;
+  color: #111;
+}
+.button[aria-disabled='true'] {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* ---------- Sections ---------- */
+section {
+  padding: 64px 0;
+}
+section + section {
+  border-top: 1px solid rgba(58, 63, 69, 0.5);
+}
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
+}
+.lead {
+  margin: 0;
+  color: var(--muted);
+  max-width: 620px;
+}
+
+/* A feature: text beside a phone screenshot (alternating sides). */
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 56px;
+  align-items: center;
+}
+.feature.flip {
+  grid-template-columns: 300px 1fr;
+}
+.feature.flip .phone {
+  order: -1;
+}
+.feature ul {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.feature li {
+  position: relative;
+  padding-left: 26px;
+  margin: 10px 0;
+}
+.feature li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--silver);
+}
+.phone {
+  border-radius: 34px;
+  padding: 10px;
+  background: #050506;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.phone img {
+  border-radius: 26px;
+  width: 100%;
+  height: auto;
+}
+
+/* Cards (privacy, FAQ, support). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.center {
+  text-align: center;
+}
+.center .lead {
+  margin: 0 auto;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 48px;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: space-between;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+footer a {
+  color: var(--muted);
+}
+footer .notice {
+  flex-basis: 100%;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* ---------- Plain text pages (privacy) ---------- */
+.doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 22px 72px;
+}
+.doc article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 26px 26px;
+  margin-top: 24px;
+}
+.doc h1 {
+  font-size: 32px;
+  margin: 0;
+}
+.doc h3 {
+  margin: 22px 0 4px;
+  font-size: 18px;
+  scroll-margin-top: 80px;
+}
+.doc p {
+  margin: 6px 0;
+}
+.doc .muted {
+  color: var(--muted);
+}
+.doc .langs {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 780px) {
+  .feature,
+  .feature.flip {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .feature .phone,
+  .feature.flip .phone {
+    order: 1;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .topnav .hide-sm {
+    display: none;
+  }
+  section {
+    padding: 48px 0;
+  }
+}
